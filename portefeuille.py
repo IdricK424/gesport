@@ -1,5 +1,6 @@
 """methode portefeuile"""
 import datetime
+import json
 import bourse as b
 import exceptions as ex
 
@@ -108,3 +109,9 @@ class Portefeuille(b.Bourse):
                 total_projetee += quantite * prix_titre * (1 + rendement_titre / 100) ** date1
             total_projetee += 365 * self.liquidites * rendement.get('liquidites', 0) / 100 * date2
         return total_projetee
+    
+    def lire_json(self):
+        lire_fichier = f"{self.nom_portefeuille}"
+        with open(lire_fichier, 'r'):
+            contenu = json.load(lire_fichier)
+        return contenu
