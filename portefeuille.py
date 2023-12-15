@@ -115,3 +115,8 @@ class Portefeuille(b.Bourse):
         with open(lire_fichier, 'r'):
             contenu = json.load(lire_fichier)
         return contenu
+    
+    def écrire_json(self):
+        ecrire_fichier = f"{self.nom_portefeuille}"
+        with open(ecrire_fichier, 'w'):
+            json.dumps(self.contenu, ecrire_fichier)
