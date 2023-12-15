@@ -14,6 +14,7 @@ class Portefeuille(b.Bourse):
         self.liquidites = 0
         self.titre = {}
         self.nom_portefeuille = nom_portefeuille or 'folio'
+        self.contenu = self.lire_json()
         super().__init__(self)
 
     def déposer(self, montant, date_dep):
