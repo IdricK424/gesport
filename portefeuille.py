@@ -7,11 +7,12 @@ todays = datetime.date.today()
 class Portefeuille(b.Bourse):
     """classe portefeuille"""
 
-    def __init__(self, bourse):
+    def __init__(self, bourse, nom_portefeuille = None):
         """Constructeur"""
         self.bourse = bourse
         self.liquidites = 0
         self.titre = {}
+        self.nom_portefeuille = nom_portefeuille or 'folio'
         super().__init__(self)
 
     def déposer(self, montant, date_dep):
