@@ -1,5 +1,6 @@
 """methode portefeuile"""
 import datetime
+import json
 import bourse as b
 import exceptions as ex
 
@@ -7,11 +8,13 @@ todays = datetime.date.today()
 class Portefeuille(b.Bourse):
     """classe portefeuille"""
 
-    def __init__(self, bourse):
+    def __init__(self, bourse, nom_portefeuille = None):
         """Constructeur"""
         self.bourse = bourse
         self.liquidites = 0
         self.titre = {}
+        self.nom_portefeuille = nom_portefeuille or 'folio'
+        self.contenu = self.lire_json()
         super().__init__(self)
 
     def déposer(self, montant, date_dep):
@@ -107,3 +110,14 @@ class Portefeuille(b.Bourse):
                 total_projetee += quantite * prix_titre * (1 + rendement_titre / 100) ** date1
             total_projetee += 365 * self.liquidites * rendement.get('liquidites', 0) / 100 * date2
         return total_projetee
+    
+    def lire_json(self):
+        lire_fichier = f"{self.nom_portefeuille}"
+        with open(lire_fichier, 'r'):
+            contenu = json.load(lire_fichier)
+        return contenu
+    
+    def écrire_json(self):
+        ecrire_fichier = f"{self.nom_portefeuille}"
+        with open(ecrire_fichier, 'w'):
+            json.dumps(self.contenu, ecrire_fichier)
