@@ -1,12 +1,26 @@
 import argparse
+import datetime
 from portefeuille import Portefeuille
 
 def analyser_commande():
     parser = argparse.ArgumentParser(description="Gestionnaire de portefeuille d'actions")
     subparsers = parser.add_subparsers(title="ACTIONS", dest="action")
 
-    # Ajouter les sous-commandes pour chaque action
-    # ...
+    # Sous-commande pour déposer
+    parser_deposer = subparsers.add_parser("déposer")
+    parser_deposer.add_argument("--date", "-d", type=str, default=datetime.date.today().isoformat(),
+                                 help="Date effective (par défaut, date du jour)")
+    parser_deposer.add_argument("--quantité", "-q", type=float, default=1,
+                                 help="Quantité désirée (par défaut: 1)")
+
+    # Sous-commande pour acheter
+    parser_acheter = subparsers.add_parser("acheter")
+    parser_acheter.add_argument("--date", "-d", type=str, default=datetime.date.today().isoformat(),
+                                help="Date effective (par défaut, date du jour)")
+    parser_acheter.add_argument("--titres", "-t", nargs="+", required=True,
+                                help="Le ou les titres à acheter")
+    parser_acheter.add_argument("--quantité", "-q", type=float, default=1,
+                                help="Quantité désirée (par défaut: 1)")
 
     args = parser.parse_args()
     return args
