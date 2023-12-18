@@ -21,6 +21,33 @@ def analyser_commande():
                                 help="Le ou les titres à acheter")
     parser_acheter.add_argument("--quantité", "-q", type=float, default=1,
                                 help="Quantité désirée (par défaut: 1)")
+ # Sous-commande pour vendre
+    parser_vendre = subparsers.add_parser("vendre")
+    parser_vendre.add_argument("--date", "-d", type=str, default=datetime.date.today().isoformat(),
+                               help="Date effective (par défaut, date du jour)")
+    parser_vendre.add_argument("--titres", "-t", nargs="+", required=True,
+                               help="Le ou les titres à vendre")
+    parser_vendre.add_argument("--quantité", "-q", type=float, default=1,
+                               help="Quantité désirée (par défaut: 1)")
+
+    # Sous-commande pour lister
+    parser_lister = subparsers.add_parser("lister")
+    parser_lister.add_argument("--date", "-d", type=str, default=datetime.date.today().isoformat(),
+                               help="Date effective (par défaut, date du jour)")
+    parser_lister.add_argument("--titres", "-t", nargs="+",
+                               help="Le ou les titres à lister")
+
+    # Sous-commande pour projeter
+    parser_projeter = subparsers.add_parser("projeter")
+    parser_projeter.add_argument("--date", "-d", type=str, required=True,
+                                help="Date future spécifiée pour la projection")
+    parser_projeter.add_argument("--rendement", "-r", type=float, default=0,
+                                help="Rendement annuel global (par défaut, 0)")
+    parser_projeter.add_argument("--volatilité", "-v", type=float, default=0,
+                                help="Indice de volatilité global sur le rendement annuel (par défaut, 0)")
+    parser_projeter.add_argument("--titres", "-t", nargs="+",
+                                help="Le ou les titres à considérer")
+
 
     args = parser.parse_args()
     return args
