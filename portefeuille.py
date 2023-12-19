@@ -3,9 +3,12 @@ import datetime
 import json
 import bourse as b
 import exceptions as ex
+import numpy as np
+import matplotlib.pyplot as plt
+
 
 todays = datetime.date.today()
-class Portefeuille(b.Bourse):
+class Portefeuille(b):
     """classe portefeuille"""
 
     def __init__(self, bourse, nom_portefeuille = None):
@@ -121,3 +124,26 @@ class Portefeuille(b.Bourse):
         ecrire_fichier = f"{self.nom_portefeuille}"
         with open(ecrire_fichier, 'w'):
             json.dumps(self.contenu, ecrire_fichier)
+
+
+class PortefeuilleGraphique(Portefeuille):
+    def lister(self, date=None, symboles=None):
+        if date is None:
+            date = datetime.date.today()
+        elif date > datetime.date.today():
+            raise ex.ErreurDate("La date spécifiée est postérieure à la date du jour.")
+
+        if symboles is None:
+            symboles = list(self.titres.keys())
+
+        for symbole in symboles:
+            historique = self.bourse.produire_historique(symbole, date, datetime.date.today(), 'fermeture')
+            dates = [d[0] for d in historique]
+            valeurs = [d[1] for d in historique]
+            plt.plot(dates, valeurs, label=symbole)
+
+        plt.xlabel('Date')
+        plt.ylabel('Valeur de l\'action')
+        plt.legend()
+        plt.title('Historique des valeurs des actions')
+        plt.show()
