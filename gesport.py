@@ -1,6 +1,10 @@
 import argparse
+import json
 import datetime
-from portefeuille import Portefeuille
+import numpy as np
+import matplotlib.pyplot as plt
+from portefeuille import Portefeuille, PortefeuilleGraphique
+from bourse import Bourse
 
 def analyser_commande():
     parser = argparse.ArgumentParser(description="Gestionnaire de portefeuille d'actions")
@@ -21,7 +25,8 @@ def analyser_commande():
                                 help="Le ou les titres à acheter")
     parser_acheter.add_argument("--quantité", "-q", type=float, default=1,
                                 help="Quantité désirée (par défaut: 1)")
- # Sous-commande pour vendre
+
+    # Sous-commande pour vendre
     parser_vendre = subparsers.add_parser("vendre")
     parser_vendre.add_argument("--date", "-d", type=str, default=datetime.date.today().isoformat(),
                                help="Date effective (par défaut, date du jour)")
@@ -48,6 +53,13 @@ def analyser_commande():
     parser_projeter.add_argument("--titres", "-t", nargs="+",
                                 help="Le ou les titres à considérer")
 
+    # Arguments communs
+    for subparser in [parser_deposer, parser_acheter, parser_vendre, parser_lister, parser_projeter]:
+        subparser.add_argument("--portefeuille", "-p", type=str, default="folio",
+                               help="Nom de portefeuille (par défaut, utiliser folio)")
+
+    parser.add_argument("--graphique", "-g", action="store_true", default=False,
+                        help="Affichage graphique (par défaut, pas d'affichage graphique)")
 
     args = parser.parse_args()
     return args
@@ -56,22 +68,34 @@ def main():
     args = analyser_commande()
 
     # Initialiser le portefeuille avec le nom spécifié ou utiliser "folio" par défaut
-    portefeuille = Portefeuille(args.portefeuille)
+    if args.graphique:
+        portefeuille = PortefeuilleGraphique(args.portefeuille)
+    else:
+        portefeuille = Portefeuille(args.portefeuille)
+
+    bourse = Bourse()  # Initialiser la classe Bourse (ajoutez les paramètres nécessaires si besoin)
 
     # Exécuter l'action correspondante
     if args.action == "déposer":
         portefeuille.deposer(args.date, args.quantité)
     elif args.action == "acheter":
-        portefeuille.acheter(args.date, args.titres, args.quantité)
+        portefeuille.acheter(args.date, args.titres, args.quantité, bourse)
     elif args.action == "vendre":
-        portefeuille.vendre(args.date, args.titres, args.quantité)
+        portefeuille.vendre(args.date, args.titres, args.quantité, bourse)
     elif args.action == "lister":
-        portefeuille.lister(args.date, args.titres)
+        portefeuille.lister(args.date, args.titres, bourse)
     elif args.action == "projeter":
-        portefeuille.projeter(args.date, args.rendement, args.volatilité, args.titres)
+        portefeuille.projeter(args.date, args.rendement, args.volatilité, args.titres, bourse)
 
     # Sauvegarder le portefeuille après chaque action
     portefeuille.sauvegarder()
+
+    # Affichage graphique si spécifié
+    if args.graphique:
+        if args.action == "lister":
+            portefeuille.afficher_graphique_liste()
+        elif args.action == "projeter":
+            portefeuille.afficher_graphique_projection()
 
 if __name__ == "__main__":
     main()
