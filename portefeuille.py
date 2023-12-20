@@ -147,3 +147,37 @@ class PortefeuilleGraphique(Portefeuille):
         plt.legend()
         plt.title('Historique des valeurs des actions')
         plt.show()
+def projeter(self, date, rendement, volatilite, symboles=None):
+        if date <= datetime.date.today():
+            raise ex.ErreurDate("La date spécifiée doit être dans le futur pour la projection.")
+
+        if symboles is None:
+            symboles = list(self.titres.keys())
+
+        rendements = {}
+        for symbole in symboles:
+            if f'{symbole}({rendement},{volatilite})' in rendement:
+                rendements[symbole] = (float(rendement), float(volatilite))
+            else:
+                rendements[symbole] = (0, 0)
+
+        projections = []
+        for _ in range(1000):
+            total_projetee = 0
+            for symbole, (mu, sigma) in rendements.items():
+                quantite = self.titres.get(symbole, 0)
+                prix_titre = self.bourse.prix(symbole, date)
+                rendement_aleatoire = np.random.normal(mu, sigma)
+                total_projetee += quantite * prix_titre * (1 + rendement_aleatoire / 100)
+
+            total_projetee += 365 * self.liquidites * rendements.get('liquidites', 0)[0] / 100 * (date - datetime.date.today()).days
+            projections.append(total_projetee)
+
+        q1, q2, q3 = np.percentile(projections, [25, 50, 75])
+        print(f"Quartiles des projections (25% - 50% - 75%): {q1:.2f} - {q2:.2f} - {q3:.2f}")
+
+        plt.plot(range(1000), projections)
+        plt.xlabel('Projection')
+        plt.ylabel('Valeur projetée')
+        plt.title('Projections des valeurs des titres')
+        plt.show()
