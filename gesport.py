@@ -1,9 +1,7 @@
 import argparse
 import json
 import datetime
-import numpy as np
-import matplotlib.pyplot as plt
-from portefeuille import Portefeuille, PortefeuilleGraphique
+import portefeuille
 from bourse import Bourse
 
 def analyser_commande():
@@ -68,22 +66,22 @@ def main():
     args = analyser_commande()
 
     # Initialiser le portefeuille avec le nom spécifié ou utiliser "folio" par défaut
-    if args.graphique:
-        portefeuille = PortefeuilleGraphique(args.portefeuille)
+    """if args.graphique:
+        portefeuille = portefeuille.PortefeuilleGraphique(args.portefeuille)
     else:
         portefeuille = Portefeuille(args.portefeuille)
-
+"""
     bourse = Bourse()  # Initialiser la classe Bourse (ajoutez les paramètres nécessaires si besoin)
 
     # Exécuter l'action correspondante
     if args.action == "déposer":
-        portefeuille.deposer(args.date, args.quantité)
+        portefeuille.déposer(args.date, args.quantité)
     elif args.action == "acheter":
-        portefeuille.acheter(args.date, args.titres, args.quantité, bourse)
+        portefeuille.Portefeuille.acheter(args.date, args.titres, args.quantité, bourse)
     elif args.action == "vendre":
-        portefeuille.vendre(args.date, args.titres, args.quantité, bourse)
+        portefeuille.Portefeuille.vendre(args.date, args.titres, args.quantité, bourse)
     elif args.action == "lister":
-        portefeuille.lister(args.date, args.titres, bourse)
+        portefeuille.PortefeuilleGraphique.lister(args.date, args.titres, bourse)
     elif args.action == "projeter":
         portefeuille.projeter(args.date, args.rendement, args.volatilité, args.titres, bourse)
 
@@ -91,11 +89,11 @@ def main():
     portefeuille.sauvegarder()
 
     # Affichage graphique si spécifié
-    if args.graphique:
+    """if args.graphique:
         if args.action == "lister":
             portefeuille.afficher_graphique_liste()
         elif args.action == "projeter":
-            portefeuille.afficher_graphique_projection()
+            portefeuille.afficher_graphique_projection()"""
 
 if __name__ == "__main__":
     main()
