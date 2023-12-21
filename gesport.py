@@ -7,7 +7,6 @@ from bourse import Bourse
 
 def analyser_commande():
     """Methode analyser commandes"""
-
     parser = argparse.ArgumentParser(description="Gestionnaire de portefeuille d'actions")
     subparsers = parser.add_subparsers(title="ACTIONS", dest="action")
     parser_deposer = subparsers.add_parser("déposer")
@@ -54,15 +53,9 @@ def analyser_commande():
 def main():
     """Affichage en ligne de commandes"""
     args = analyser_commande()
-    # Initialiser le portefeuille avec le nom spécifié ou utiliser "folio" par défaut
-    """if args.graphique:
-        portefeuille = portefeuille.PortefeuilleGraphique(args.portefeuille)
-    else:
-        portefeuille = Portefeuille(args.portefeuille)
-"""
     bourse = Bourse()
     if args.action == "déposer":
-        portefeuille.PortefeuilleGraphique.déposer(args.date, args.quantité)
+        portefeuille.Portefeuille.déposer(args.date, args.quantité)
     elif args.action == "acheter":
         portefeuille.Portefeuille.acheter(args.date, args.titres, args.quantité, bourse)
     elif args.action == "vendre":
@@ -70,15 +63,7 @@ def main():
     elif args.action == "lister":
         portefeuille.PortefeuilleGraphique.lister(args.date, args.titres, bourse)
     elif args.action == "projeter":
-        portefeuille.projeter(args.date, args.rendement, args.volatilité, args.titres, bourse)
-    # Sauvegarder le portefeuille après chaque action
-    #portefeuille.sauvegarder()
+        portefeuille.PortefeuilleGraphique.projeter(args.date, args.rendement, args.volatilité, args.titres, bourse)
     portefeuille.Portefeuille.écrire_json(f"{args.portefeuille}.json")
-    # Affichage graphique si spécifié
-    """if args.graphique:
-        if args.action == "lister":
-            portefeuille.afficher_graphique_liste()
-        elif args.action == "projeter":
-            portefeuille.afficher_graphique_projection()"""
 if __name__ == "__main__":
     main()

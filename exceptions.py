@@ -3,7 +3,7 @@ class ErreurDate(RuntimeError):
     """Classe erreur"""
 
     def __init__(self, message):
-        self.message = message
+        self.message = "Une erreur est survenue"
 
     def __str__(self):
         return f'{self.message}'

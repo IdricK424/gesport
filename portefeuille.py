@@ -125,29 +125,28 @@ class Portefeuille(b):
         with open(ecrire_fichier, 'w'):
             json.dumps(self.contenu, ecrire_fichier)
 
-
 class PortefeuilleGraphique(Portefeuille):
+    """Affichage graphique"""
+
     def lister(self, date=None, symboles=None):
         if date is None:
             date = datetime.date.today()
         elif date > datetime.date.today():
             raise ex.ErreurDate("La date spécifiée est postérieure à la date du jour.")
-
         if symboles is None:
             symboles = list(self.titres.keys())
-
         for symbole in symboles:
             historique = self.bourse.produire_historique(symbole, date, datetime.date.today(), 'fermeture')
             dates = [d[0] for d in historique]
             valeurs = [d[1] for d in historique]
             plt.plot(dates, valeurs, label=symbole)
-
         plt.xlabel('Date')
         plt.ylabel('Valeur de l\'action')
         plt.legend()
         plt.title('Historique des valeurs des actions')
         plt.show()
-def projeter(self, date, rendement, volatilite, symboles=None):
+
+    def projeter(self, date, rendement, volatilite, symboles=None):
         if date <= datetime.date.today():
             raise ex.ErreurDate("La date spécifiée doit être dans le futur pour la projection.")
 
@@ -160,22 +159,19 @@ def projeter(self, date, rendement, volatilite, symboles=None):
                 rendements[symbole] = (float(rendement), float(volatilite))
             else:
                 rendements[symbole] = (0, 0)
-
         projections = []
         for _ in range(1000):
+            rendmt = rendements.get('liquidites', 0)[0] / 100 * (date - datetime.date.today()).days
             total_projetee = 0
             for symbole, (mu, sigma) in rendements.items():
                 quantite = self.titres.get(symbole, 0)
                 prix_titre = self.bourse.prix(symbole, date)
                 rendement_aleatoire = np.random.normal(mu, sigma)
                 total_projetee += quantite * prix_titre * (1 + rendement_aleatoire / 100)
-
-            total_projetee += 365 * self.liquidites * rendements.get('liquidites', 0)[0] / 100 * (date - datetime.date.today()).days
+            total_projetee += 365 * self.liquidites * rendmt
             projections.append(total_projetee)
-
         q1, q2, q3 = np.percentile(projections, [25, 50, 75])
         print(f"Quartiles des projections (25% - 50% - 75%): {q1:.2f} - {q2:.2f} - {q3:.2f}")
-
         plt.plot(range(1000), projections)
         plt.xlabel('Projection')
         plt.ylabel('Valeur projetée')
