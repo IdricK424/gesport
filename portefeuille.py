@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 
 
 todays = datetime.date.today()
-class Portefeuille(b):
+class Portefeuille(b.Bourse):
     """classe portefeuille"""
 
     def __init__(self, bourse, nom_portefeuille = None):
@@ -113,14 +113,16 @@ class Portefeuille(b):
                 total_projetee += quantite * prix_titre * (1 + rendement_titre / 100) ** date1
             total_projetee += 365 * self.liquidites * rendement.get('liquidites', 0) / 100 * date2
         return total_projetee
-    
+
     def lire_json(self):
+        """Methode lire json"""
         lire_fichier = f"{self.nom_portefeuille}"
         with open(lire_fichier, 'r'):
             contenu = json.load(lire_fichier)
         return contenu
-    
+
     def écrire_json(self):
+        """Methode ecrire json"""
         ecrire_fichier = f"{self.nom_portefeuille}"
         with open(ecrire_fichier, 'w'):
             json.dumps(self.contenu, ecrire_fichier)
@@ -129,6 +131,7 @@ class PortefeuilleGraphique(Portefeuille):
     """Affichage graphique"""
 
     def lister(self, date=None, symboles=None):
+        """Methode lister"""
         if date is None:
             date = datetime.date.today()
         elif date > datetime.date.today():
@@ -136,7 +139,8 @@ class PortefeuilleGraphique(Portefeuille):
         if symboles is None:
             symboles = list(self.titres.keys())
         for symbole in symboles:
-            historique = self.bourse.produire_historique(symbole, date, datetime.date.today(), 'fermeture')
+            historique = self.bourse.produire_historique(symbole, date,
+        datetime.date.today(), 'fermeture')
             dates = [d[0] for d in historique]
             valeurs = [d[1] for d in historique]
             plt.plot(dates, valeurs, label=symbole)
@@ -147,12 +151,11 @@ class PortefeuilleGraphique(Portefeuille):
         plt.show()
 
     def projeter(self, date, rendement, volatilite, symboles=None):
+        """Fonction projeter"""
         if date <= datetime.date.today():
             raise ex.ErreurDate("La date spécifiée doit être dans le futur pour la projection.")
-
         if symboles is None:
             symboles = list(self.titres.keys())
-
         rendements = {}
         for symbole in symboles:
             if f'{symbole}({rendement},{volatilite})' in rendement:

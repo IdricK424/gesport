@@ -1,8 +1,8 @@
 """Module gestion des erreurs"""
 class ErreurDate(RuntimeError):
-    """Classe erreur"""
+    """Classe erreur date"""
 
-    def __init__(self, message):
+    def __init__(self):
         self.message = "Une erreur est survenue"
 
     def __str__(self):

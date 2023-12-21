@@ -1,6 +1,5 @@
 """Gestionnaire de portefeuilles"""
 import argparse
-import json
 import datetime
 import portefeuille
 from bourse import Bourse
@@ -42,7 +41,7 @@ def analyser_commande():
     help="Indice de volatilité global sur le rendement annuel (par défaut, 0)")
     parser_projeter.add_argument("--titres", "-t", nargs="+",
                                 help="Le ou les titres à considérer")
-    for subparser in [parser_deposer, parser_acheter, parser_vendre, parser_lister, parser_projeter]:
+    for subparser in [parser_deposer,parser_acheter, parser_vendre, parser_lister, parser_projeter]:
         subparser.add_argument("--portefeuille", "-p", type=str, default="folio",
                                help="Nom de portefeuille (par défaut, utiliser folio)")
     parser.add_argument("--graphique", "-g", action="store_true", default=False,
@@ -63,7 +62,8 @@ def main():
     elif args.action == "lister":
         portefeuille.PortefeuilleGraphique.lister(args.date, args.titres, bourse)
     elif args.action == "projeter":
-        portefeuille.PortefeuilleGraphique.projeter(args.date, args.rendement, args.volatilité, args.titres, bourse)
+        portefeuille.PortefeuilleGraphique.projeter(args.date, args.rendement,
+        args.volatilité, args.titres, bourse)
     portefeuille.Portefeuille.écrire_json(f"{args.portefeuille}.json")
 if __name__ == "__main__":
     main()
