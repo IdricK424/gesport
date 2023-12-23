@@ -3,7 +3,6 @@ import argparse
 import datetime
 import portefeuille
 from bourse import Bourse
-import requests
 
 def analyser_commande():
     """Methode analyser commandes"""
