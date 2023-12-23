@@ -27,6 +27,7 @@ class Portefeuille(b.Bourse):
         if date_dep > todays:
             raise ex.ErreurDate("La date spécifiée doit être dans le futur pour la projection.")
         self.liquidites += montant
+        self.contenu = self.écrire_json(self.nom_portefeuille)
 
     def solde(self, date_s):
         """Methode solde"""
@@ -50,6 +51,7 @@ class Portefeuille(b.Bourse):
         if symbole not in self.titre:
             self.titre[symbole] = 0
         self.titre[symbole] += quantité
+        self.contenu = self.écrire_json(self.nom_portefeuille)
 
     def vendre(self, symbole, quantité, date_v):
         """Methode vendre"""
@@ -62,6 +64,7 @@ class Portefeuille(b.Bourse):
         prix_vente = self.bourse.prix(symbole, date_v) * quantité
         self.liquidites += prix_vente
         self.titre[symbole] -= quantité
+        self.contenu = self.écrire_json(self.nom_portefeuille)
 
     def valeur_totale(self, date_vt):
         """Methode valeur totale"""
@@ -149,6 +152,7 @@ class PortefeuilleGraphique(Portefeuille):
         plt.legend()
         plt.title('Historique des valeurs des actions')
         plt.show()
+        self.contenu = self.écrire_json(self.nom_portefeuille)
 
     def projeter(self, date, rendement, volatilite, symboles=None):
         """Fonction projeter"""
@@ -180,3 +184,4 @@ class PortefeuilleGraphique(Portefeuille):
         plt.ylabel('Valeur projetée')
         plt.title('Projections des valeurs des titres')
         plt.show()
+        self.contenu = self.écrire_json(self.nom_portefeuille)

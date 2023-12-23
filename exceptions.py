@@ -17,7 +17,7 @@ class ErreurQuantité(RuntimeError):
         return f'{self.message}'
 
 class LiquiditéInsuffisante(RuntimeError):
-    """Classe liquidite insuffisante"""
+    """Classe liquidite insuffisante"""  
     def __init__(self, message):
         self.message = message
 
